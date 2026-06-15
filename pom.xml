@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0
+         https://maven.apache.org/xsd/maven-4.0.0.xsd">
+
+    <modelVersion>4.0.0</modelVersion>
+
+    <!-- ============================================================
+         SPRING BOOT PARENT
+         Manages all dependency versions for us automatically.
+         This is the enterprise standard — never manage Spring
+         versions manually.
+    ============================================================ -->
+    <parent>
+        <groupId>org.springframework.boot</groupId>
+        <artifactId>spring-boot-starter-parent</artifactId>
+        <version>3.3.0</version>
+        <relativePath/>
+    </parent>
+
+    <!-- ============================================================
+         PROJECT IDENTITY
+    ============================================================ -->
+    <groupId>com.eldib</groupId>
+    <artifactId>eldib</artifactId>
+    <version>0.1.0-SNAPSHOT</version>
+    <packaging>jar</packaging>
+    <name>ELDIB</name>
+    <description>
+        Enterprise Legacy Re-Engineering and Data Integration Bridge.
+        Bi-directional translation engine between JSON REST payloads
+        and fixed-width COBOL mainframe flat files.
+    </description>
+
+    <!-- ============================================================
+         JAVA VERSION
+    ============================================================ -->
+    <properties>
+        <java.version>21</java.version>
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+        <project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>
+    </properties>
+
+    <!-- ============================================================
+         DEPENDENCIES
+         Only what we need — nothing extra.
+    ============================================================ -->
+    <dependencies>
+
+        <!-- Spring Web: REST controllers, embedded Tomcat server -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-web</artifactId>
+        </dependency>
+
+        <!-- Spring Validation: @Valid, @NotNull, @Size annotations
+             for Layer 1 request validation -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-validation</artifactId>
+        </dependency>
+
+        <!-- Spring Test: JUnit 5, MockMvc, AssertJ
+             everything we need for Layer 4 testing -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-test</artifactId>
+            <scope>test</scope>
+        </dependency>
+        <!-- Jackson YAML: reads our copybook.yml schema file -->
+        <dependency>
+            <groupId>com.fasterxml.jackson.dataformat</groupId>
+            <artifactId>jackson-dataformat-yaml</artifactId>
+        </dependency>
+
+    </dependencies>
+
+    <!-- ============================================================
+         BUILD
+         Spring Boot Maven plugin packages everything into a single
+         executable JAR — the standard enterprise deployment unit.
+    ============================================================ -->
+    <build>
+        <plugins>
+            <plugin>
+                <groupId>org.springframework.boot</groupId>
+                <artifactId>spring-boot-maven-plugin</artifactId>
+            </plugin>
+        </plugins>
+    </build>
+
+</project>

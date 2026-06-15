@@ -1,0 +1,45 @@
+# ============================================================
+# ELDIB Copybook Schema Definition
+# Emulates a COBOL copybook for the TRANSACTION-RECORD layout.
+#
+# Each field defines:
+#   - its name (must match the JSON key exactly)
+#   - its position in the flat record (startByte, 0-indexed)
+#   - its length in bytes
+#   - its data type (drives padding and conversion logic)
+#   - its padding character
+#   - its alignment (LEFT for text, RIGHT for numbers)
+# ============================================================
+
+record:
+  name: TRANSACTION-RECORD
+  totalLength: 43
+
+fields:
+  - fieldName: accountId
+    startByte: 0
+    length: 8
+    dataType: ALPHA
+    paddingChar: " "
+    alignment: LEFT
+
+  - fieldName: customerName
+    startByte: 8
+    length: 20
+    dataType: ALPHA
+    paddingChar: " "
+    alignment: LEFT
+
+  - fieldName: amount
+    startByte: 28
+    length: 12
+    dataType: SIGNED_DECIMAL
+    paddingChar: "0"
+    alignment: RIGHT
+
+  - fieldName: currency
+    startByte: 40
+    length: 3
+    dataType: ALPHA
+    paddingChar: " "
+    alignment: LEFT
